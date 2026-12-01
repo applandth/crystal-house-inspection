@@ -268,6 +268,19 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
 .endblk{ break-inside:avoid; page-break-inside:avoid; }
 .endblk .tb, .endblk .fl{ margin-bottom:0; }
 
+/* ---------- เทียบยอดเบิกกับมูลค่างานที่ทำแล้ว ---------- */
+#sm .payctl{ display:flex; flex-wrap:wrap; gap:1mm 4mm; margin:0 0 1.2mm; font-size:8.6pt; align-items:center; }
+#sm .payctl label{ display:inline-flex; gap:1.2mm; align-items:center; cursor:pointer; padding:.4mm 1.6mm; border:.2mm solid #b9c2cf; border-radius:1mm; background:#fff; }
+#sm .payctl label.on{ background:#e8f0fb; border-color:#4f81bd; font-weight:600; }
+#sm .payctl input[type=text]{ width:30mm; font:inherit; padding:0 1mm; border:1px solid #9aa7b8; border-radius:3px; text-align:right; }
+#sm .sm.py td.lb em{ font-style:normal; color:#555; font-size:7.8pt; }
+#sm .sm.py tr.ys td{ background:#f3f7fd; }
+#sm .pyv{ margin:1mm 0 0; padding:1.2mm 2.5mm; border:.3mm solid; font-weight:700; font-size:9.4pt; line-height:1.4; }
+#sm .pyv small{ display:block; font-weight:400; font-size:8pt; }
+#sm .pyv.ok{ background:#e3f4e8; border-color:#2e8b57; color:#14532d; }
+#sm .pyv.bad{ background:#fde6e6; border-color:#d64545; color:#7a1414; }
+@media print{ #sm .payctl label:not(.on){ display:none; } #sm .payctl label{ border:0; background:none; padding:0; } #sm .payctl input[type=checkbox]{ display:none; } }
+
 </style>
 </head>
 <body class="floor-pages">
@@ -285,7 +298,7 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
     <button class="btn" id="btnClear" type="button">ล้างที่กรอก</button>
   </div>
   <nav class="chips"><a href="#ov" data-id="ov">ภาพรวม 5 งวด</a><a href="#sm" data-id="sm">สรุปความคืบหน้า</a><a href="#d2a" data-id="d2a">งวด 2 · ส่วนกลาง</a><a href="#d2b" data-id="d2b">งวด 2 · ห้องพัก</a><a href="#d3a" data-id="d3a">งวด 3 · ส่วนกลาง</a><a href="#d3b" data-id="d3b">งวด 3 · ห้องพัก</a><a href="#d3d" data-id="d3d">งวด 3 · ประตู ชั้น 3-4</a><a href="#d3c" data-id="d3c">งวด 3 · ฝ้าชั้น 4</a><a href="#d4a" data-id="d4a">งวด 4 · ส่วนกลาง</a><a href="#d4b" data-id="d4b">งวด 4 · ห้องพัก</a><a href="#d4c" data-id="d4c">งวด 4 · ประตู ชั้น 1-2</a><a href="#dl" data-id="dl">Defect Log</a><a href="#bm" data-id="bm">จับคู่ BOQ</a></nav>
-  <div class="hint"><b>วิธีกรอก:</b> คลิกช่อง “เรียบร้อย / ดำเนินการ / แก้ไข” เพื่อติ๊ก ✓ (คลิกซ้ำเพื่อยกเลิก, เลือกได้ช่องเดียวต่อรายการ) · คลิกช่องหมายเหตุ/วันที่แล้วพิมพ์ได้เลย · กด Tab / Space ใช้แทนเมาส์ได้ · <b>บันทึก:</b> ระบบบันทึกออนไลน์ให้อัตโนมัติ เปิดจากเครื่องไหนก็เห็นข้อมูลเดียวกัน (ต้องล็อกอินและมีสิทธิ์แก้ไข) · <b>พิมพ์:</b> A4, ปิด “หัวกระดาษและท้ายกระดาษ”, ขนาด 100% · ถ้ากด “พิมพ์” แล้วไม่มีอะไรขึ้น ให้ใช้ปุ่ม “ดาวน์โหลดไฟล์” แล้วเปิดไฟล์นั้นพิมพ์</div>
+  <div class="hint"><b>วิธีกรอก:</b> คลิกช่อง “เรียบร้อย / ดำเนินการ / แก้ไข” เพื่อติ๊ก ✓ (คลิกซ้ำเพื่อยกเลิก, เลือกได้ช่องเดียวต่อรายการ) · คลิกช่องหมายเหตุ/วันที่แล้วพิมพ์ได้เลย · กด Tab / Space ใช้แทนเมาส์ได้ · <b>บันทึก:</b> ระบบบันทึกออนไลน์ให้อัตโนมัติ เปิดจากเครื่องไหนก็เห็นข้อมูลเดียวกัน ทุกคนที่มีลิงก์แก้ไขได้ ไม่ต้องใส่รหัส · <b>พิมพ์:</b> A4, ปิด “หัวกระดาษและท้ายกระดาษ”, ขนาด 100% · ถ้ากด “พิมพ์” แล้วไม่มีอะไรขึ้น ให้ใช้ปุ่ม “ดาวน์โหลดไฟล์” แล้วเปิดไฟล์นั้นพิมพ์</div>
   <div class="hint" id="saveInfo"></div>
 </div>
 <div class="bk" id="sv" hidden><div class="bkbox">
@@ -697,7 +710,6 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
   }
   document.getElementById('btnClear').addEventListener('click',function(){
     if(!canWrite){ ask('ล้างไม่ได้','บัญชีนี้ไม่มีสิทธิ์แก้ไขข้อมูล'); return; }
-    if(online&&!isAdmin){ ask('ล้างไม่ได้','ข้อมูลนี้ใช้ร่วมกันหลายคน — เฉพาะเจ้าของ/ผู้มีสิทธิ์ Editor เท่านั้นที่ล้างทั้งหมดได้'); return; }
     ask('ล้างข้อมูลที่กรอกทั้งหมด?', online?'จะล้างเครื่องหมายและข้อความที่กรอกทั้งหมด “ของทุกคน” (ข้อมูลออนไลน์) ย้อนกลับไม่ได้':'จะล้างเครื่องหมายและข้อความที่กรอกทั้งหมดในเครื่องนี้ ย้อนกลับไม่ได้','ล้างทั้งหมด',doClear);
   });
 
@@ -740,7 +752,6 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
   function getCode(){ try{ return localStorage.getItem(codeStore)||''; }catch(e){ return ''; } }
   function setCode(c){ try{ if(c) localStorage.setItem(codeStore,c); else localStorage.removeItem(codeStore); }catch(e){} }
   function api(body){
-    body.code=getCode();
     return fetch(APP.apiUrl,{method:'POST',body:JSON.stringify(body),redirect:'follow'}).then(function(r){ return r.json(); });
   }
   /* กล่องใส่รหัส */
@@ -760,11 +771,8 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
   }
   function askCode(err){ buildLg(); lg.querySelector('#lgEr').textContent=err||''; lg.hidden=false; setTimeout(function(){ lg.querySelector('#lgIn').focus(); },50); }
   function applyRole(r){
-    role=r; isAdmin=(r==='admin');
-    var bc=document.getElementById('btnClear');
-    if(bc){ bc.disabled=!isAdmin; bc.title=isAdmin?'':'เฉพาะผู้ดูแล (admin) เท่านั้นที่ล้างข้อมูลของทุกคนได้'; }
-    if(r==='viewer'){ canWrite=false; onlineState='ro'; document.body.classList.add('ro'); }
-    else { canWrite=true; document.body.classList.remove('ro'); if(onlineState!=='err') onlineState='on'; }
+    role=r; isAdmin=true; canWrite=true;          // ทุกคนสิทธิ์เท่ากัน: แก้ไข/ล้าง/ดูมูลค่าได้หมด
+    document.body.classList.remove('ro'); if(onlineState!=='err') onlineState='on';
   }
   function applyRemote(data){
     var touched=[]; remote={'':data};
@@ -836,12 +844,12 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
         applyRole(r.role||role); lastOk=new Date();
       } else if(keys.length&&!canWrite){ dirty={}; }
       await pull();
-      if(role==='admin'&&!window.__boqLoaded){ window.__boqLoaded=true; await loadBoq(); }
+      if(!window.__boqLoaded){ window.__boqLoaded=true; await loadBoq(); }
       if(onlineState==='err') onlineState='on';
       retryN=0;
     }catch(e){
       var c=(e&&e.code)||'';
-      if(c==='auth'){ setCode(''); online=null; synced=false; onlineState='off'; offReason='รหัสไม่ถูกต้อง'; busy=false; stamp(); authTries++; askCode('รหัสไม่ถูกต้อง ลองใหม่อีกครั้ง'); return; }
+      if(c==='auth'){ offReason='เซิร์ฟเวอร์ยังเป็นเวอร์ชันเก่าที่ต้องใช้รหัส — ต้อง Deploy Apps Script ใหม่'; }
       onlineState='err'; retryN++;
     }
     busy=false; stamp();
@@ -852,8 +860,6 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
   async function goOnline(){
     if(online) return;
     if(!useApi){ onlineState='off'; offReason='ยังไม่ได้ตั้งค่าที่อยู่เซิร์ฟเวอร์ (config.js)'; stamp(); return; }
-    var wantAdmin=/admin/.test(location.hash)&&!getCode()&&!skipAsk;
-    if(wantAdmin||(!getCode()&&!APP.openAccess)){ onlineState='off'; offReason='ยังไม่ได้ใส่รหัส'; stamp(); askCode(wantAdmin?'ใส่รหัสผู้ดูแล (หรือกด “ใช้แบบไม่ใส่รหัส”)':''); return; }
     online={}; onlineState='connecting'; stamp();
     await flush();
   }
@@ -887,7 +893,7 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
     var t='', b='', go='';
     if(onlineState==='on'&&canWrite&&!pend){
       t='✓ บันทึกออนไลน์แล้ว';
-      b='ข้อมูลที่กรอก '+n+' ช่อง · บนระบบออนไลน์ตอนนี้มี '+remoteCount()+' ช่อง'+(lastOk?' · ส่งล่าสุดเวลา '+hhmm(lastOk):'')+'\\nทุกคนที่เปิดลิงก์นี้และมีสิทธิ์แก้ไขจะเห็นข้อมูลชุดเดียวกัน และระบบบันทึกให้อัตโนมัติทุกครั้งที่ติ๊กหรือพิมพ์ — ไม่ต้องกดบันทึกเอง ปุ่มนี้ไว้เช็กสถานะและสั่งส่งทันที';
+      b='ข้อมูลที่กรอก '+n+' ช่อง · บนระบบออนไลน์ตอนนี้มี '+remoteCount()+' ช่อง'+(lastOk?' · ส่งล่าสุดเวลา '+hhmm(lastOk):'')+'\\nทุกคนที่เปิดลิงก์นี้จะเห็นและแก้ไขข้อมูลชุดเดียวกัน และระบบบันทึกให้อัตโนมัติทุกครั้งที่ติ๊กหรือพิมพ์ — ไม่ต้องกดบันทึกเอง ปุ่มนี้ไว้เช็กสถานะและสั่งส่งทันที';
       go='บันทึกซ้ำตอนนี้';
     } else if(onlineState==='on'&&canWrite&&pend){
       t='กำลังส่งขึ้นออนไลน์'; b='ยังเหลือ '+pend+' รายการที่รอส่ง ระบบจะส่งให้เองภายในไม่กี่วินาที'; go='ส่งทันที';
@@ -974,6 +980,7 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
   }
   function smUpdate(){
     var body=document.getElementById('smBody'); if(!body||!SM) return;
+    var ae=document.activeElement; if(ae&&ae.getAttribute&&ae.getAttribute('data-pay')==='contract'&&body.contains(ae)){ clearTimeout(smT); smT=setTimeout(smUpdate,1500); return; }
     var VALS=!!VAL&&state['opt:val']!=='off', H=1;
     var equal=(state['opt:method']==='equal'); HALF=(state['opt:half']==='50')?0.5:0;
     var selH=document.getElementById('smHalf'); if(selH&&selH.value!==(HALF?'50':'0')) selH.value=HALF?'50':'0';
@@ -1025,6 +1032,40 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
       h+=vrow('<b>รวมทั้งหมด (BOQ รวม)</b>', VT, VD, 'tt')+'</tbody></table>';
       h+='<p class="muted vn">มูลค่าตาม BOQ ของงานในงวด ไม่ใช่ยอดชำระ — ยอดชำระตามสัญญาเป็นเงื่อนไขการชำระเงินแยกต่างหาก (งวด 1 ชำระ 20% ตอนเซ็นสัญญา และงวด 5 กันเงิน 5% เป็นเงินประกันผลงาน จึงไม่มีมูลค่างานในใบตรวจ)'+(unm?' · ⚠ มี '+unm+' ช่องตรวจที่ยังไม่ได้จับคู่ BOQ':'')+'</p>';
     }
+    // ---- เทียบยอดเบิก (งวดที่ติ๊ก) กับมูลค่างานที่ทำแล้วจริง
+    if(VALS){
+      var cvRaw=+state['smpay|contract']||0, CV=cvRaw>0?cvRaw:VT;
+      var payOn=function(p){ var v=state['smpay|'+p]; return v==null?(p===1):v==='y'; };
+      var PAYS=[{p:1,pct:20,name:'งวด 1'}].concat([2,3,4].map(function(p){ return {p:p,pct:+SM.phases[p].pay||0,name:'งวด '+p}; }));
+      var selPct=0, selAmt=0, selNames=[];
+      var ctl=PAYS.map(function(o){
+        var on=payOn(o.p), amt=CV*o.pct/100;
+        if(on){ selPct+=o.pct; selAmt+=amt; selNames.push(o.p); }
+        return '<label class="'+(on?'on':'')+'"><input type="checkbox" data-pay="'+o.p+'"'+(on?' checked':'')+'>'+o.name+' ('+o.pct+'%) ฿'+money(amt)+'</label>';
+      }).join('');
+      var selDone=0, selBoq=0, othDone=0, prow='';
+      [2,3,4].forEach(function(p){
+        var b=M[p]+share[p], d=Dn[p]+shareDone[p], on=payOn(p);
+        if(on){ selDone+=d; selBoq+=b; } else othDone+=d;
+        prow+='<tr class="'+(on?'ys':'')+'"><td class="lb">&emsp;งานงวด '+p+(on?' <em>(ขอเบิก/จ่ายแล้ว)</em>':' <em>(ยังไม่เบิก — ทำล่วงหน้า)</em>')+'</td><td class="n">'+money(b)+'</td><td class="n">'+money(d)+'</td><td class="pc">'+fmt(b?d/b*100:0)+'%</td><td class="bc">'+stkBar({total:b||1,done:d,prog:0,fix:0})+'</td></tr>';
+      });
+      var diff=VD-selAmt, cov=selAmt?VD/selAmt*100:0;
+      h+='<h2>'+(H++)+'. เทียบยอดเบิกกับมูลค่างานที่ทำแล้ว (บาท)</h2>';
+      h+='<div class="payctl"><span>ติ๊กงวดที่จ่าย/ขอเบิก:</span>'+ctl+'<label class="on">มูลค่าสัญญา <input type="text" inputmode="decimal" data-pay="contract" value="'+money(CV)+'" title="เว้นว่าง = ใช้ยอด BOQ รวม"></label></div>';
+      h+='<table class="grid sm vt py"><colgroup><col style="width:39%"><col style="width:15%"><col style="width:15%"><col style="width:9%"><col style="width:22%"></colgroup>'
+        +'<thead><tr><th>รายการ</th><th>มูลค่า BOQ</th><th>ทำแล้ว (มูลค่า)</th><th>% เสร็จ</th><th>ความคืบหน้า</th></tr></thead><tbody>'
+        +prow
+        +'<tr class="ph"><td class="lb"><b>มูลค่างานที่ทำแล้วทั้งหมด</b> <em>(ทุกงวด รวมค่าใช้จ่ายทั่วไป)</em></td><td class="n">'+money(VT)+'</td><td class="n"><b>'+money(VD)+'</b></td><td class="pc">'+fmt(VT?VD/VT*100:0)+'%</td><td class="bc">'+stkBar({total:VT||1,done:VD,prog:0,fix:0})+'</td></tr>'
+        +'<tr class="ph"><td class="lb"><b>ยอดเงินงวดที่ติ๊ก</b> <em>('+(selNames.length?'งวด '+selNames.join(', '):'ยังไม่ได้ติ๊ก')+' รวม '+selPct+'% ของ ฿'+money(CV)+')</em></td><td class="n"></td><td class="n"><b>'+money(selAmt)+'</b></td><td class="pc"></td><td></td></tr>'
+        +'<tr class="tt"><td class="lb"><b>ส่วนต่าง</b> (มูลค่างานที่ทำ − ยอดเงินงวด)</td><td class="n"></td><td class="n">'+(diff<0?'−':'+')+money(Math.abs(diff))+'</td><td class="pc">'+(selAmt?fmt(cov)+'%':'–')+'</td><td class="lb"><small>งานที่ทำ ÷ ยอดเงินงวด</small></td></tr>'
+        +'</tbody></table>';
+      if(selAmt){
+        h+= diff>=0
+          ? '<p class="pyv ok">✓ มูลค่างานที่ทำแล้ว ฿'+money(VD)+' ครอบคลุมยอดเงินงวดที่ติ๊ก ฿'+money(selAmt)+' (เกินอยู่ ฿'+money(diff)+')<small>งานในงวดที่ติ๊กทำแล้ว ฿'+money(selDone)+' จาก ฿'+money(selBoq)+(othDone?' · งานงวดอื่นที่ทำล่วงหน้า ฿'+money(othDone)+' ช่วยชดเชย':'')+'</small></p>'
+          : '<p class="pyv bad">⚠ ยอดเงินงวดที่ติ๊ก ฿'+money(selAmt)+' มากกว่ามูลค่างานที่ทำแล้ว ฿'+money(VD)+' อยู่ ฿'+money(-diff)+'<small>งานที่ทำคิดเป็น '+fmt(cov)+'% ของยอดเงิน · งานในงวดที่ติ๊กทำแล้ว ฿'+money(selDone)+' จาก ฿'+money(selBoq)+(othDone?' · รวมงานงวดอื่นที่ทำล่วงหน้า ฿'+money(othDone)+' แล้ว':'')+'</small></p>';
+      }
+      h+='<p class="muted vn">ยอดเงินงวด = มูลค่าสัญญา × % ของงวด (งวด 1 เป็นเงินจ่ายตอนเซ็นสัญญา ยังไม่มีงานรองรับ จึงต้องติ๊กรวมด้วยเพื่อเทียบยอดสะสม) · มูลค่างานนับทุกงวดรวมงานที่ทำข้ามงวด ตามการติ๊ก “เรียบร้อย”'+(HALF?' และ “ดำเนินการ” 50%':'')+' · ยังไม่รวมงวด 5 (เงินประกันผลงาน 5%) · เป็นประมาณการจากใบตรวจ ใช้ประกอบการตัดสินใจ ไม่ใช่ยอดตามสัญญา</p>';
+    }
     // ---- ห้องพัก แยกตามชั้น
     var rdocs=SM.docs.filter(function(d){ return d.name==='ห้องพัก'; });
     var floors=[]; rdocs.forEach(function(d){ res[d.id].order.forEach(function(f){ if(floors.indexOf(f)<0) floors.push(f); }); });
@@ -1063,7 +1104,7 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
   function applyVal(){
     var on=!!VAL&&state['opt:val']!=='off';
     document.body.classList.toggle('no-val',!on);
-    var cb=document.getElementById('optVal'); if(cb){ cb.checked=on; if(!VAL) cb.disabled=true; }
+    var cb=document.getElementById('optVal'); if(cb){ cb.checked=on; cb.disabled=!VAL; cb.parentNode.title=VAL?'':'กำลังโหลดมูลค่า BOQ…'; }
     var op=document.querySelector('#onlySel option[value="bm"]'); if(op) op.hidden=!on;
   }
   var optVal=document.getElementById('optVal');
@@ -1074,6 +1115,12 @@ body.no-val #bm, body.no-val .valctl, body.no-val .chips a[data-id="bm"]{ displa
   var smSel=document.getElementById('smMethod');
   if(smSel){ smSel.addEventListener('change',function(){ state['opt:method']=this.value; save(); smUpdate(); }); }
   window.addEventListener('beforeprint',smUpdate);
+  document.addEventListener('change',function(ev){
+    var el=ev.target, k=el&&el.getAttribute&&el.getAttribute('data-pay'); if(!k) return;
+    if(k==='contract'){ var n=parseFloat(String(el.value||'').replace(/[^\d.]/g,'')); setKey('smpay|contract',n>0?n:null); }
+    else setKey('smpay|'+k, el.checked?'y':'n');
+    save(); el.blur(); smUpdate();
+  });
   smUpdate();
 
   var bar=document.getElementById('bar');
